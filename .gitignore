@@ -1,0 +1,48 @@
+# =====================================================
+# Repo .gitignore — entries are scoped to each project.
+# Add new sections here as more projects join the repo.
+# =====================================================
+
+# -------- web (Next.js) --------
+/web/node_modules/
+/web/.next/
+/web/.turbo/
+/web/.vercel/
+/web/.swc/
+/web/out/
+/web/build/
+/web/dist/
+/web/coverage/
+/web/.nyc_output/
+/web/.eslintcache
+/web/.cache/
+/web/.parcel-cache/
+/web/*.tsbuildinfo
+/web/tsconfig.tsbuildinfo
+/web/next-env.d.ts
+/web/.env
+/web/.env.*
+!/web/.env.example
+!/web/.env.sample
+!/web/.env.template
+/web/npm-debug.log*
+/web/yarn-debug.log*
+/web/yarn-error.log*
+/web/pnpm-debug.log*
+/web/.pnpm-debug.log*
+
+# -------- OS / editors (whole repo) --------
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.idea/
+.vs/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+*.swp
+*.swo
+*~
