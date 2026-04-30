@@ -13,7 +13,7 @@ import {
   type SelectTabData,
 } from "@fluentui/react-components";
 import { Slide } from "@fluentui/react-motion-components-preview";
-import { NewCaseButton } from "./NewCaseButton";
+import { NewCaseButton } from "../NewCaseButton";
 
 const useStyles = makeStyles({
   page: {

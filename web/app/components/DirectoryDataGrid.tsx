@@ -72,7 +72,12 @@ const useStyles = makeStyles({
     minWidth: "240px",
     maxWidth: "420px",
   },
-  spacer: { flex: 1 },
+  toolbarActions: {
+    display: "flex",
+    alignItems: "center",
+    columnGap: tokens.spacingHorizontalS,
+    marginInlineStart: "auto",
+  },
   empty: {
     display: "flex",
     justifyContent: "center",
@@ -98,12 +103,16 @@ const useStyles = makeStyles({
     display: "flex",
     alignItems: "center",
     columnGap: tokens.spacingHorizontalS,
+    rowGap: tokens.spacingVerticalXS,
+    flexWrap: "wrap",
   },
   paginationRight: {
     display: "flex",
     alignItems: "center",
     justifyContent: "flex-end",
     columnGap: tokens.spacingHorizontalS,
+    rowGap: tokens.spacingVerticalXS,
+    flexWrap: "wrap",
   },
   pageDropdown: {
     minWidth: "72px",
@@ -244,29 +253,31 @@ export function DirectoryDataGrid<T extends { id: string }>({
             ) : undefined
           }
         />
-        <div className={styles.spacer} />
-        <Button icon={<FilterRegular />} disabled>
-          Filtros
-        </Button>
-        <Menu
-          checkedValues={{ columns: visibleKeys }}
-          onCheckedValueChange={onColumnsChange}
-        >
-          <MenuTrigger disableButtonEnhancement>
-            <Button icon={<TextBulletListSquareRegular />}>Columnas</Button>
-          </MenuTrigger>
-          <MenuPopover>
-            <MenuList>
-              {columns.map((c) => (
-                <MenuItemCheckbox key={c.key} name="columns" value={c.key}>
-                  {c.label}
-                </MenuItemCheckbox>
-              ))}
-            </MenuList>
-          </MenuPopover>
-        </Menu>
+        <div className={styles.toolbarActions}>
+          <Button icon={<FilterRegular />} disabled>
+            Filtros
+          </Button>
+          <Menu
+            checkedValues={{ columns: visibleKeys }}
+            onCheckedValueChange={onColumnsChange}
+          >
+            <MenuTrigger disableButtonEnhancement>
+              <Button icon={<TextBulletListSquareRegular />}>Columnas</Button>
+            </MenuTrigger>
+            <MenuPopover>
+              <MenuList>
+                {columns.map((c) => (
+                  <MenuItemCheckbox key={c.key} name="columns" value={c.key}>
+                    {c.label}
+                  </MenuItemCheckbox>
+                ))}
+              </MenuList>
+            </MenuPopover>
+          </Menu>
+        </div>
       </div>
       <Fade appear visible>
+        <div>
         <div className={styles.gridWrap}>
         <DataGrid
           items={paged}
@@ -302,6 +313,7 @@ export function DirectoryDataGrid<T extends { id: string }>({
             )}
           </DataGridBody>
         </DataGrid>
+        </div>
         {filtered.length === 0 && (
           <div className={styles.empty}>
             <Text>Sin resultados.</Text>
