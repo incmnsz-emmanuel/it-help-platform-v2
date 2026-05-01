@@ -16,8 +16,6 @@ import { Slide } from "@fluentui/react-motion-components-preview";
 
 const useStyles = makeStyles({
   page: {
-    maxWidth: "1280px",
-    marginInline: "auto",
     padding: tokens.spacingVerticalXXXL,
     display: "flex",
     flexDirection: "column",

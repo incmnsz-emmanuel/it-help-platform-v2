@@ -117,6 +117,6 @@ Routes (`/signin`, `/signup`, `/forgot-user`, `/forgot-password`) live in a rout
 - Spanish copy on the legal pages is placeholder; real legal text comes from the institution.
 - Directory sample rows in `extensions/page.tsx`, `phones/page.tsx`, `emails/page.tsx` are placeholder data; real data will replace them once the institution provides a source.
 - Page padding for content pages is symmetric `spacingVerticalXXXL` on all four sides (no separate horizontal value); legacy `${vXXXL} ${hXXL}` was rejected.
-- Tools pages are left-aligned (`maxWidth: 780px`, no `marginInline: auto`); Directory pages stay at `maxWidth: 1280px` because the DataGrids need the room.
+- Only the root `/` home dashboard (`(portal)/page.tsx`) is centered with `maxWidth: 1280px` + `marginInline: auto`. Every other module page/layout (Directory, Cases, LegalView) is full-bleed — content fills the panel width, only `padding: spacingVerticalXXXL` insets it. Tools pages are left-aligned (`maxWidth: 780px`, no `marginInline: auto`) for narrow forms.
 - Top-left corner radius on content/subnav panels is a literal `"12px"` — Fluent's largest non-circular token (`borderRadiusXLarge`) is 8px and was deemed too small.
 - AppShell exposes elevation via `shadow16` (was `shadow8`); applies to both content panel and subnav slot.

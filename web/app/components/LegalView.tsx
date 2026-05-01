@@ -19,8 +19,6 @@ export type LegalSection = {
 
 const useStyles = makeStyles({
   page: {
-    maxWidth: "1280px",
-    marginInline: "auto",
     padding: `${tokens.spacingVerticalXXXL} ${tokens.spacingHorizontalXXL}`,
     display: "flex",
     flexDirection: "column",
